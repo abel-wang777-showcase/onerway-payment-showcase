@@ -8,10 +8,7 @@
 @import "@fontsource/geist-mono/latin-700.css";
 @reference "./main.css";
 
-/*
- * Consumer-owned styles belong here.
- * Keep registry-managed foundation styles in main.css unchanged.
- */
+/* Load application styles after the shared theme in main.css. */
 
 .demo-passport button,
 .demo-passport button [data-slot="label"] {

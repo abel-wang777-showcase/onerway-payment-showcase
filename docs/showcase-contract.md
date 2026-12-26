@@ -2,7 +2,7 @@
 
 > 状态：M0 Web JS SDK Card、订阅与钱包；Sandbox Hosted Checkout 已有真实演示证据，逐方式能力保持条件限制
 >
-> 更新日期：2026-10-28（Native SDK SALE 原生消费者审查修正）
+> 更新日期：2026-12-26（设计基础改由本仓库维护）
 > 作用：这是项目长期有效的产品、架构、状态和安全边界。GitHub Issues 负责交付顺序，不替代本文件。
 
 > 适用范围与来源：第 1–11 节同步自已提交 `fa7c4a859c63d33bb5c34e98c539efa37313b2e6` 的契约；这些旧入口规则不表示三端 v1 已实现，源码版本与工作区基线另见交付 PR。第 12–13 节定义三端 v1 契约；首批 Native SDK SALE 后端已实现，其他批次仍为目标。部署与验收证据以关联 PR 为准，不从契约推定运行时可用。旧入口的 latch、单订单 Cookie、固定客户等现行规则仅约束旧实现，v1 按新规则实施；旧入口须完成消费者、数据和恢复迁移验证后才可删除。
@@ -428,8 +428,8 @@ Sandbox 基础域名为 `https://sandbox-acq.onerway.com`，create 与 query 请
 
 实现要求：
 
-- 使用 Nuxt UI 原语和 registry 提供的语义 token，不复制原型中的硬编码样式。
-- 初始只安装 `geist-foundation`；复制动作复用同一已锁定 revision 的 registry `foundation-copy-button` / `foundation-use-copy`，不复制旧 `assets/starter`、旧 export、playground 或 API Docs kit。
+- 使用 Nuxt UI 组件和本仓库定义的语义色，不复制原型中的硬编码样式。
+- 复制操作统一复用本项目的 `CopyButton` 和 `useCopy`。
 - 验收 1440、834、390、320 宽度；独立静态画板不等于真实响应式已通过。
 - Demo Hub 的接入页签使用 `tablist` / `tab` / `tabpanel` 语义，配置下拉使用 `combobox` / `listbox` / `option` 语义，并支持键盘选择。
 - Demo Hub 优先展示当前可运行选择与明确的启动入口；未开放选项保留在展开区。移动端按配置、启动摘要的顺序展示，补充详情可展开，并提供长页面返回启动区的入口；链接只记录 journey、method、mode、plan 等公开选择。跨接入方式切换时保留仍受支持的钱包，订阅模式不展示不能控制初次支付的普通支付方式选择。
@@ -448,12 +448,11 @@ Sandbox 基础域名为 `https://sandbox-acq.onerway.com`，create 与 query 请
 
 ## 9. 已确认决定
 
-- 新项目独立于 `geist-nuxt`，公开 canonical 仓库为 `abel-wang777-showcase/onerway-payment-showcase`；原 `Abel-Wang777/onerway-payment-showcase` 保持 private archive，不作为后续交付入口。
+- 公开交付仓库为 `abel-wang777-showcase/onerway-payment-showcase`。原 `Abel-Wang777/onerway-payment-showcase` 保持私有归档状态。
 - 公开仓库用于产品展示、技术审阅和交流，但不授予开源许可证；公开可见不改变凭据、支付数据、Provider payload 和 Production 交易能力的既有安全边界。
-- 技术栈为 Nuxt 4、Vue、TypeScript 与 Nuxt UI；设计基础通过 canonical registry 管理。
-- 设计基础采用 Source-first registry copy-in；旧 starter / package / layer 架构不再使用。
-- 当前只消费 `geist-foundation`，设计基础来源 revision 记录为 `81464cbcf82813181a49043c5437a25eb8e12d45`；本次 registry metadata 更新未改变三个受管 foundation 文件的内容。
-- Geist Sans / Mono 字体资产由同版本、精确锁定的 `@fontsource` 包在应用构建中自托管；`@nuxt/fonts` 不再通过 Google provider 解析这两个 family，构建和浏览器运行时都不得依赖 Google Fonts URL。字体导入只属于 consumer-owned `app.css`，不修改 registry 受管的 foundation CSS。
+- 技术栈为 Nuxt 4、Vue、TypeScript 与 Nuxt UI。共享样式、主题配置及复制功能随应用一起维护，文件位置见 [README 的设计基础](../README.md#设计基础)。
+- 这五个文件在转为本地维护前对应 `geist-foundation` 版本 `81464cbcf82813181a49043c5437a25eb8e12d45`，该版本仅用于追溯来源。
+- Geist Sans / Mono 字体资产由同版本、精确锁定的 `@fontsource` 包在应用构建中自托管。字体只在 `app.css` 中导入。`@nuxt/fonts` 不通过 Google provider 解析这两个字体族，构建和浏览器运行时都不得依赖 Google Fonts URL。
 - M0 先交付 Web JS SDK，不包含 iOS / Android SDK。
 - 本期 Direct API 仅处理 Apple Pay 与 Google Pay 的钱包 token，不采集 PAN / CVV；merchant session 仅瞬时转交，token 可依第 5 节授权在本次 Sandbox 页面内存调试，不记录或持久化。
 - Delete card token 接口的 `id` 是 binding record id，不是 `tokenId`。
