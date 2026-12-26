@@ -158,7 +158,6 @@ Vercel Production / Preview 将 `ONERWAY_SANDBOX_NOTIFY_RELAY=true`，并把 `ON
 - 应用依赖：在独立分支更新 `package.json` 与 `pnpm-lock.yaml`，保持 Node `>=22.18.0 <23`、pnpm 10 和 CI runtime 一致；重新执行 frozen install 与全部质量门，不在部署时临时追 `latest`。
 - 字体：Geist Sans / Mono 由精确锁定的 `@fontsource` 包自托管，应用只导入 Latin 的 400 / 500 / 600 / 700 权重；`@nuxt/fonts` 对这两个 family 使用 `provider=none`，构建和浏览器都不依赖 Google Fonts URL。升级两个字体包时保持版本一致，并重新执行 build 与桌面 / 移动视觉 smoke。
 - Web SDK：当前证据是 release 标签 `v4/latest`、2026-08-12 观察到的 bundle SHA-256 `80ee223bc5d3561a729c09901379324186f1c65bcb778be10240fe06f338ed64`，以及同日通过的 canonical Production USD 5 普通成功和 USD 50 3DS Challenge 浏览器复验。当天短暂出现的 bundle `2bd80655e316794cf7f96659e589af0a4e9b1429565f82333b53d017441ceabe` 把 Sandbox action gateway 指向无法解析的 `sandbox-gateway.ronhan.com`，同一时段观察到 USD 50 未发生预期 3DS 跳转；缺少该笔白名单 action-type 证据，因此只记录相关性，不宣称确定因果。当前 bundle 已恢复 `sandbox-gateway.onerway.com`，随后两条黄金路径均复验通过。`revision` query 只隔离缓存，不是固定版本或 SRI。release、hash 或行为变化时，同一变更必须更新 allowlist、契约、观察日期并重做浏览器与 USD 5 / USD 50 验收。
-- 设计基础：`geist-foundation` 的 source revision 与受管文件由下一节的 40 位 SHA 和 `geist.lock.json` 共同约束；只通过 canonical registry 更新。
 - 部署：长期文档只记录策略与 source revision，不记录临时 deployment ID。每次交付以当前 `origin/main` SHA、两个 exact-SHA checks、Production deployment Git metadata 和 `/api/health.commitSha` 四方一致为准。
 
 ## 回滚边界
@@ -169,27 +168,8 @@ Vercel 回滚只允许切回已经验收、仍与当前数据库 schema 兼容�
 
 ## 设计基础
 
-项目通过 canonical `geist-nuxt` registry 引入设计基础，当前只消费 `geist-foundation`。锁定的 source revision 为：
+Showcase 在本仓库维护 UI。开发和构建无需检出其他设计仓库。
 
-```text
-81464cbcf82813181a49043c5437a25eb8e12d45
-```
-
-从同级 `geist-nuxt` 的同一 source revision checkout 更新时，必须依次 dry-run、write、check。`--to` 必须等于该 checkout 的 40 位 `HEAD`；采用新 revision 时需同步替换下列 SHA，并按契约流程确认：
-
-```bash
-cd ../geist-nuxt
-
-pnpm geist:update -- \
-  --target ../onerway-payment-showcase \
-  --to 81464cbcf82813181a49043c5437a25eb8e12d45
-
-pnpm geist:update -- \
-  --target ../onerway-payment-showcase \
-  --to 81464cbcf82813181a49043c5437a25eb8e12d45 \
-  --write
-
-pnpm geist:check -- --target ../onerway-payment-showcase
-```
-
-`geist.lock.json` 记录实际来源、依赖闭包和受管文件 hash。不要手改受管的 foundation 文件或 lock；`app/assets/css/main.css` 由 registry 管理，业务样式只写入其后加载的 `app/assets/css/app.css`。
+- `app/assets/css/main.css` 定义共享样式和语义色。页面样式与字体导入放在随后加载的 `app/assets/css/app.css`。
+- `app/config/foundation/nuxt.ts` 和 `app/config/foundation/app.ts` 分别由 `nuxt.config.ts` 和 `app/app.config.ts` 引入，管理 Nuxt UI 模块和主题配置。
+- 复制操作复用 `app/components/CopyButton.vue` 和 `app/composables/useCopy.ts`。

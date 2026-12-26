@@ -3,7 +3,7 @@
 ## 开始前
 
 1. 先读 `docs/showcase-contract.md` 的产品目标与本次涉及的章节，它是本项目产品、支付状态和安全边界的唯一长期权威；同一任务中未变化的内容不重复通读。
-2. 构建 UI 时读取当前 canonical `geist-nuxt` 的 `AGENTS.md`、`SKILL.md` 和相关 references。默认本地位置为同级目录 `../geist-nuxt`。
+2. 构建 UI 时先读本仓库 README 的「设计基础」，沿用现有组件和语义色。
 3. `docs/design/sdk-m0.html` 只是冻结的视觉与状态参考；若它与契约、API 文档、安全规则或设计系统冲突，以后者为准。
 
 ## 需求判断与范围
@@ -36,9 +36,8 @@
 ## 实现规则
 
 - 技术栈为 Nuxt 4、Vue、TypeScript、Nuxt UI；不用 React。
-- 设计基础只能通过 canonical `geist-nuxt` registry 安装和更新。不要复制旧 export、旧 starter、playground 或 API Docs kit。
-- 初始仅消费 `geist-foundation`。新增设计切片前，先确认 registry 中已有对应条目。
-- 业务样式只写入 `app/assets/css/app.css`；不要修改 registry 受管的 `app/assets/css/main.css`，并保持业务入口排在 foundation 之后。
+- 设计基础由本仓库维护。改动全局主题前先检查受影响的页面和组件。
+- 共享样式写在 `app/assets/css/main.css`，业务样式写在其后加载的 `app/assets/css/app.css`。
 - `ONERWAY_*` 配置只由 `server/utils/profile.ts` 解析；客户端只能消费 `/api/profile` 的显式白名单摘要，不得新增第二套 profile 解析或切换入口。
 - 领域模型不依赖 Vue 组件。跨端支付模型按 `shared/payment/` 组织，优先使用精炼文件名，例如 `order.ts`、`attempt.ts`、`event.ts`、`capability.ts`。
 - Checkout、Web JS SDK 和 Direct API 都适配到统一的 `Order → PaymentAttempt → PaymentEvent` 模型，不在页面组件中分别发明状态机。
